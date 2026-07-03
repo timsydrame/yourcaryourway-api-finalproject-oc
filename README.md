@@ -18,6 +18,7 @@ Le PoC démontre trois parcours fonctionnels connectés à une vraie base de don
 | Mapping DTO ↔ Entités | MapStruct |
 | Documentation API | springdoc-openapi (Swagger UI) |
 | Conteneurisation | Docker / Docker Compose |
+| CI/CD | GitHub Actions, GitHub Container Registry (ghcr.io) |
 
 ## Architecture du dépôt
 
@@ -121,7 +122,21 @@ Ou créer un nouveau compte via la page d'inscription (`/register`).
 ## Structure de données
 
 Le script SQL de structure des tables ainsi que le modèle conceptuel de données complet sont détaillés dans l'**Architecture Definition Document V4**, section 5.2.
+## Conteneurisation et CI/CD
 
+Les images Docker sont construites en **multi-stage build** pour minimiser leur taille :
+- **Backend** : étape build (JDK 21 + Maven) → étape runtime (JRE 21 alpine)
+- **Frontend** : étape build (Node 20 + Angular CLI) → étape runtime (Nginx alpine)
+
+Un workflow **GitHub Actions** automatise le build et la publication :
+- Sur chaque **Pull Request vers `main`** → build de vérification (sans publication)
+- Sur chaque **merge dans `main`** → build + publication des images sur GitHub Container Registry
+
+Images disponibles sur GHCR :
+- `ghcr.io/timsydrame/yourcaryourway-api:latest`
+- `ghcr.io/timsydrame/yourcaryourway-front:latest`
+
+La branche `main` est protégée par un ruleset GitHub : tout merge nécessite une PR avec le workflow CI/CD vert.
 ## Auteur
 
 Fatoumata — Développeuse Full Stack Bac+5, formation OpenClassrooms — Projet P13, juin 2026
