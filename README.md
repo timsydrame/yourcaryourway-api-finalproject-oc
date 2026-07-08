@@ -78,25 +78,23 @@ ng serve
 
 L'application est disponible sur **http://localhost:4200**
 
-## Compte de test
+## Comptes de test
 
-Pour tester directement sans passer par l'inscription :
-
-```
-Email : test@ycyw.fr
-Mot de passe : Test1234!
-```
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| Client principal | test@ycyw.fr | Test1234! |
+| Support / démo chat | demo.chat@ycyw.fr | Password123! |
 
 Ou créer un nouveau compte via la page d'inscription (`/register`).
 
 ## Parcours de démonstration recommandé
 
-1. Se connecter (ou s'inscrire)
+1. Se connecter avec `test@ycyw.fr`
 2. Page d'accueil → **Rechercher un véhicule**
 3. Renseigner : ville de départ `Paris`, ville de retour `Paris`, dates futures, catégorie ACRISS `ECMR` (optionnel)
 4. Cliquer sur une offre → **Voir le détail** → **Réserver ce véhicule**
 5. **Mes réservations** → vérifier le statut `CONFIRMED` → tester l'annulation
-6. **Support client** → ouvrir la page dans deux onglets pour observer la messagerie en temps réel
+6. **Support client** → ouvrir dans deux onglets avec les deux comptes pour observer la messagerie WebSocket en temps réel (`conversationId = "demo-user-support"`)
 
 ## Points techniques notables
 
